@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Store Admin — notIcons</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <script src="../js/admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <!-- The authenticated API controls access to every order and analytics value. -->
+  <div class="admin-app">
+    <aside class="admin-sidebar" aria-label="Admin navigation">
+      <a href="../index.html" class="admin-brand" aria-label="notIcons storefront">
+        <img src="../assets/brand.svg" alt="">
+        <span>notIcons</span>
+      </a>
+      <p class="admin-sidebar-label">STORE MANAGEMENT</p>
+      <nav id="admin-navigation" class="admin-side-nav" aria-label="Dashboard sections" hidden>
+        <a href="#admin-dashboard" aria-current="page">Dashboard</a>
+        <a href="#recent-orders-title">Orders</a>
+        <a href="#product-performance-title">Products</a>
+      </nav>
+      <a class="admin-store-link" href="../index.html">View storefront</a>
+    </aside>
+
+    <div class="admin-workspace">
+      <header class="admin-topbar">
+        <div>
+          <p class="admin-eyebrow">NOTICONS / STORE ADMIN</p>
+          <h1 id="admin-page-title">Admin sign in</h1>
+          <p id="admin-page-subtitle">Sign in to review orders and store performance.</p>
+        </div>
+        <label id="order-search-container" class="admin-search-field" hidden>
+          <span class="visually-hidden">Search recent orders</span>
+          <input id="order-search" type="search" placeholder="Search orders..." autocomplete="off">
+        </label>
+      </header>
+
+      <main class="admin-content">
+        <form id="admin-login-form" class="admin-login form-panel form-grid">
+          <h2>Sign in</h2>
+          <div class="form-field">
+            <label for="admin-username">Username</label>
+            <input id="admin-username" name="username" type="text" autocomplete="username" required>
+          </div>
+          <div class="form-field">
+            <label for="admin-password">Password</label>
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn">Sign in</button>
+          <p id="login-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <section id="admin-dashboard" hidden aria-labelledby="admin-page-title">
+          <div class="admin-dashboard-toolbar">
+            <p id="dashboard-status" class="form-status" role="status" aria-live="polite"></p>
+            <div class="admin-toolbar-actions">
+              <button id="refresh-orders" type="button" class="btn btn-secondary">Refresh</button>
+              <button id="sign-out" type="button" class="btn btn-secondary">Sign out</button>
+            </div>
+          </div>
+
+          <section class="admin-analytics" aria-labelledby="analytics-title">
+            <div class="admin-section-heading">
+              <div>
+                <h2 id="analytics-title">Store overview</h2>
+                <p id="analytics-period" class="form-help">Updated when dashboard data refreshes.</p>
+              </div>
+            </div>
+            <div id="analytics-summary" class="analytics-summary" aria-live="polite"></div>
+            <div class="analytics-panels">
+              <section class="analytics-panel" aria-labelledby="status-distribution-title">
+                <h3 id="status-distribution-title">Order status</h3>
+                <div id="analytics-status" class="status-distribution"></div>
+              </section>
+              <section class="analytics-panel" aria-labelledby="sales-trend-title">
+                <h3 id="sales-trend-title">Sales volume</h3>
+                <p class="analytics-panel-note">Verified revenue by day · last 7 days</p>
+                <div id="analytics-trend"></div>
+              </section>
+            </div>
+
+          </section>
+
+          <section class="admin-data-panel admin-recent-orders" aria-labelledby="recent-orders-title">
+            <div class="admin-panel-heading">
+              <h2 id="recent-orders-title">Recent orders</h2>
+              <span>Latest 100</span>
+            </div>
+            <div id="order-list"></div>
+          </section>
+
+          <section class="admin-data-panel" aria-labelledby="product-performance-title">
+            <div class="admin-panel-heading">
+              <h3 id="product-performance-title">Product performance</h3>
+              <span>All-time</span>
+            </div>
+            <div id="analytics-products"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

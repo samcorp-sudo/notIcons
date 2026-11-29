@@ -1,0 +1,21 @@
+{
+  "name": "noticons-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static storefront with a Node.js API for Wise-hosted card orders",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --env-file=.env api/server.js",
+    "test": "node --test",
+    "build": "node --check api/server.js && node --check api/database.js && node --check api/database.test.js && node --check scripts/migrate-sqlite-to-neon.js && node --check js/admin.js && node --check js/checkout.js",
+    "db:migrate-sqlite": "node --env-file=.env scripts/migrate-sqlite-to-neon.js"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.8",
+    "@neon/env": "^2.1.11",
+    "@polar-sh/sdk": "^1.3.3",
+    "pg": "^8.23.1"
+  }
+}

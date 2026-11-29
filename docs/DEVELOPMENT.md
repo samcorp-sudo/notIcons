@@ -1,0 +1,101 @@
+# notIcons developer guide
+
+**Added:** 2026-11-28 20:12:07 +08:00
+
+This guide is an addition to the project. Existing documentation files are left in place.
+
+## Current payment setup — added 2026-11-29 12:55:47 +08:00
+
+The storefront now uses a Wise-hosted card checkout link, not a QR code. The actual hosted link has not been supplied yet, so checkout requests stay disabled with a clear message until `WISE_CARD_PAYMENT_URL` is configured. The example environment file intentionally leaves it blank.
+
+> Update — 2026-11-29: The Essentials checkout link has now been supplied and configured using the per-product server-side setting described below. The earlier note above records the setup state at the time and is superseded for Essentials; other icon sets remain unavailable until their own settings are added.
+
+Set a per-product environment variable such as `WISE_CARD_PAYMENT_URL_ESSENTIALS` to an HTTPS Wise-hosted payment URL. The server rejects non-HTTPS URLs and hosts outside `wise.com`. The customer is redirected to Wise; this site never collects card details. Visa or other card options are shown only if Wise enables them for the merchant account and customer's location.
+
+Before accepting orders, verify that the hosted link supports the order amount and gives customers a way to include an order/payment reference. This project currently performs manual verification only: compare the order amount, buyer, and receipt/reference in Wise, then mark the order paid in the admin page. It does not receive Wise webhooks or verify card payments automatically.
+
+The previous QR prototype instructions below are retained as historical documentation; they are not the current checkout flow.
+
+## Project layout
+
+- `index.html`, `about.html`, `contact.html`, and `checkout.html` are the browser pages.
+- `pages/admin.html` is the private-facing admin interface. The API requires sign-in before it returns order data.
+- `css/main.css` contains shared storefront styles; `css/pages.css` contains information, checkout, and admin page styles.
+- `js/` contains browser-only behavior: shared navigation, contact validation, checkout requests, admin requests, and the placeholder newsletter handler.
+- `api/` contains the Node.js HTTP server, product catalog, validation, SQLite storage, and admin API.
+- `data/catalog.json` is the shared product list used by both the checkout page and the server-side API.
+- `payment-gateway/wise-card.js` validates and supplies the hosted Wise card checkout link. It does not call Wise or confirm payments.
+- `validation/order.js` contains checkout and payment-reference validation, separate from database and HTTP handling.
+- `payment-gateway/email-delivery.js` explicitly reports that automatic delivery is not configured.
+- `assets/` contains static artwork and purchased icon files.
+- `docs/` contains developer notes. Keep this guide and append dated notes rather than replacing older documentation.
+
+## Run locally
+
+1. Use Node.js 22.13 or newer (the server uses Node's built-in `node:sqlite`).
+2. Copy `.env.example` to `.env`.
+3. Replace `ADMIN_USERNAME` and `ADMIN_PASSWORD` with private values. The password must be at least 14 characters. Do not commit `.env`.
+4. Add the relevant per-product `WISE_CARD_PAYMENT_URL_*` variable to `.env` for each set you are ready to sell. Unconfigured sets stay unavailable for purchase.
+5. Run `npm start` and open `http://127.0.0.1:4174`.
+6. Open `http://127.0.0.1:4174/pages/admin.html` and sign in with the configured admin credentials.
+7. Run `npm test` for the API checks.
+
+The order database is created at `api/data/orders.sqlite`. Back it up securely and restrict access to the server and its backups because it contains customer names and email addresses.
+
+## Historical Wise QR flow (superseded on 2026-11-29)
+
+The following describes the earlier QR prototype. It is retained for documentation history and is not the active payment flow.
+
+1. The browser requests the catalog; the API owns product prices and ignores client-supplied prices.
+2. The API validates the product, name, and email, then stores an order as `pending_payment`.
+3. The customer scans the configured Wise QR and submits a transfer reference. The API updates the order to `pending_verification`.
+4. Sign in to Wise independently, check that the transfer and amount match, then mark the order paid or reject the reference in the admin page.
+5. The current email-delivery module is intentionally not connected. After verification, fulfill the order manually until a trusted email provider and actual deliverable icon files are configured.
+
+Do not treat a submitted reference as proof of payment. The project has no Wise API verification or webhook. Never put payment secrets or admin passwords in browser JavaScript.
+
+## Contact page status
+
+The contact form currently validates fields in the browser only. It does not submit, email, or save the message. Connect a server-side contact endpoint or trusted form provider before changing the page to imply messages are delivered.
+
+## Before deployment
+
+- Configure HTTPS and run with `NODE_ENV=production` so the admin session cookie uses the `Secure` attribute.
+- Set a unique admin username and long password through the deployment environment; never use the example credentials.
+- Keep the SQLite database and backups private and outside any public static hosting bucket.
+- Configure and verify each Wise-hosted card checkout URL, amount handling, and payment-reference flow before accepting orders.
+- Configure and test a trusted email sender and the purchased icon download files before promising automatic delivery.
+- Review data retention, privacy, and local legal requirements for customer information and manual payments.
+- Run `npm test` after changing the API, catalog, or checkout flow.
+
+## Checkout catalog note — added 2026-11-29 13:10:06 +08:00
+
+The checkout page reads the shared `data/catalog.json` file directly, so icon sets and prices can display on static previews. Placing an order still requires the Node API (`npm start`); a static-only server cannot create or track orders.
+
+## Static preview versus app server — added 2026-11-29 13:11:56 +08:00
+
+VS Code Live Server and Python's `http.server` serve files only; they do not implement `/api/orders` or the admin endpoints. The Node application defaults to port `4174` to avoid a static preview already using `4173`. After setting up `.env`, run `npm start` and open the Node server's URL, not the static preview URL.
+
+## Checkout product descriptions — added 2026-11-29 13:28:59 +08:00
+
+The shared catalog includes a short description for each icon set. Checkout shows each description beside its price; the server continues to own the catalog and checkout amount.
+
+## Per-product Wise links and configuration integrity — added 2026-11-29 13:32:01 +08:00
+
+Payment links are stored in the ignored `.env` file as product-specific variables (for example, `WISE_CARD_PAYMENT_URL_ESSENTIALS`), never in HTML, JavaScript, or the shared catalog. The order API derives the selected product from the server-owned catalog and returns only a local `/api/orders/{id}/pay` path; the server maps that order to its configured Wise URL and redirects. A browser cannot choose or replace the destination for other customers.
+
+Wise checkout URLs are customer-facing links, not credentials: the destination will be visible when the browser follows the redirect. Keep `.env` and server access private, do not put real payment URLs in tracked files, and use only Wise-owned HTTPS URLs. Only configured product links can be purchased.
+
+## Admin dashboard analytics — added 2026-11-29 13:38:01 +08:00
+
+The authenticated admin orders response includes all-time order counts, verified revenue grouped by currency, per-product order performance, and a seven-calendar-day revenue trend based on `verified_at` in UTC. Revenue includes only orders an admin has marked paid; pending references are not counted as sales. The recent-order list remains capped at 100 records, while analytics aggregate across the full order history. The browser renders these metrics without an external chart service or library.
+
+## Admin dashboard visual refresh — added 2026-11-29 13:45:12 +08:00
+
+The admin page uses a responsive light dashboard layout inspired by the supplied reference: sidebar navigation, summary cards, an order-status chart, a seven-day sales chart, recent-order and product-performance tables, and order search. Widgets are limited to data available in this app; visitor counts, messages, member chat, ratings, and other unavailable data are not fabricated. Payment review actions remain protected by the authenticated API.
+
+## Neon PostgreSQL database — added 2026-11-29 14:13:05 +08:00
+
+The long-running Node API uses the `pg` connection pool and `DATABASE_URL` when present; Neon pooled URLs are intended for application queries. Without `DATABASE_URL`, local development and tests continue to use SQLite. The versioned Postgres schema lives in `api/migrations/001_initial_schema.sql` and is initialized idempotently when the API starts.
+
+To copy existing local orders to Neon, run `npm run db:migrate-sqlite`. This reads `api/data/orders.sqlite`, uses a direct Neon connection (it removes `-pooler` from the supplied endpoint unless `DATABASE_URL_UNPOOLED` is set), preserves matching Neon order IDs without overwriting them, and does not copy admin sessions. Keep the connection string in ignored `.env`; do not commit it. The Neon CLI project is linked in ignored `.neon`; `neon deploy` still requires a separate `neon login` because this workspace could not start the browser sign-in.

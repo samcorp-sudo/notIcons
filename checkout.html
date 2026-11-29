@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Place an icon set order and pay by card using Wise hosted checkout.">
+  <title>Checkout — notIcons</title>
+  <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./css/pages.css">
+  <script src="./js/navigation.js" defer></script>
+  <script src="./js/checkout.js" defer></script>
+</head>
+<body>
+  <!-- Shared site navigation; behavior is maintained in js/navigation.js. -->
+  <header>
+    <div class="container nav">
+      <a href="./index.html" class="logo logo-image" aria-label="notIcons home"><img src="./assets/brand.svg" alt="notIcons"></a>
+      <ul class="nav-links" id="primary-navigation">
+        <li><a href="./index.html#icons">Icons</a></li>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+        <li><a href="./checkout.html" class="nav-cart" aria-current="page">Checkout</a></li>
+      </ul>
+      <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="primary-navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Checkout</h1>
+        <p>Place an order, continue to Wise's hosted card checkout, then submit your payment reference for manual verification.</p>
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container">
+        <div class="checkout-grid">
+          <div class="form-panel">
+            <form id="checkout-form" class="form-grid">
+              <h2>Your order</h2>
+              <fieldset class="form-field checkout-product-field">
+                <legend>Choose an icon set</legend>
+                <div id="checkout-products" class="checkout-product-list" aria-live="polite">
+                  <p>Loading icon sets…</p>
+                </div>
+              </fieldset>
+              <div class="form-field">
+                <label for="customer-name">Name</label>
+                <input id="customer-name" name="customerName" type="text" autocomplete="name" minlength="2" maxlength="100" required>
+              </div>
+              <div class="form-field">
+                <label for="customer-email">Email for digital delivery</label>
+                <input id="customer-email" name="customerEmail" type="email" autocomplete="email" maxlength="254" required>
+              </div>
+              <p class="form-notice">Your icon files will be emailed after purchase and payment verification. Orders are currently fulfilled manually; automated email delivery has not been configured yet.</p>
+              <button type="submit" class="btn">Continue to Wise card checkout</button>
+              <p id="checkout-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <section id="payment-step" class="payment-panel" hidden aria-labelledby="payment-title">
+              <h2 id="payment-title">Pay by card with Wise</h2>
+              <p>Order <strong id="order-id"></strong></p>
+              <p>Icon set: <strong id="order-product"></strong></p>
+              <p class="payment-total">Total: <span id="order-total"></span></p>
+              <p>Continue to the secure Wise checkout page to pay with a card. Available card types, including Visa if supported, depend on Wise account and country eligibility. Confirm the checkout amount matches your order.</p>
+              <a id="wise-card-checkout" class="btn hosted-payment-link" href="#" target="_blank" rel="noopener noreferrer">Open Wise card checkout</a>
+              <p>If Wise provides a payment reference or receipt ID, submit it below so the admin can match your payment.</p>
+              <form id="payment-reference-form" class="form-grid">
+                <div class="form-field">
+                  <label for="payment-reference">Wise payment reference or receipt ID</label>
+                  <input id="payment-reference" name="reference" type="text" minlength="4" maxlength="80" autocomplete="off" required>
+                </div>
+                <button type="submit" class="btn">Submit reference for verification</button>
+              </form>
+              <p id="reference-status" class="form-status" role="status" aria-live="polite"></p>
+            </section>
+          </div>
+
+          <aside class="info-card">
+            <h2>What happens next?</h2>
+            <ol>
+              <li>Pay through the secure Wise-hosted page using a card offered for your location.</li>
+              <li>Enter the payment reference or receipt ID so the order appears in the admin dashboard.</li>
+              <li>We manually verify the payment before emailing your icon files.</li>
+            </ol>
+            <p class="form-notice">Card details are entered only on Wise's hosted checkout, never on this site. Card availability depends on Wise's account and country support.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-bottom">
+      <span>© 2026 notIcons. All rights reserved.</span>
+      <span><a href="./contact.html">Contact</a> · <a href="./index.html">Home</a></span>
+    </div>
+  </footer>
+</body>
+</html>
