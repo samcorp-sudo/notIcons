@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+api/data/*.sqlite
+api/data/*.sqlite-shm
+api/data/*.sqlite-wal
+node_modules/
+.neon

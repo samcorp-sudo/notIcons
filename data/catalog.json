@@ -1,0 +1,10 @@
+[
+  { "id": "essentials", "name": "Essentials", "description": "120 line SVG icons for everyday interface needs.", "amountCents": 2900, "currency": "USD" },
+  { "id": "interface", "name": "Interface", "description": "180 solid and line SVG icons for app interfaces.", "amountCents": 3900, "currency": "USD" },
+  { "id": "commerce", "name": "Commerce", "description": "95 line SVG icons for commerce experiences.", "amountCents": 2900, "currency": "USD" },
+  { "id": "communication", "name": "Communication", "description": "72 line SVG icons for messaging and communication.", "amountCents": 2400, "currency": "USD" },
+  { "id": "settings", "name": "Settings", "description": "64 line SVG icons for settings and preferences.", "amountCents": 1900, "currency": "USD" },
+  { "id": "navigation", "name": "Navigation", "description": "88 line SVG icons for navigation and wayfinding.", "amountCents": 2400, "currency": "USD" },
+  { "id": "media", "name": "Media", "description": "110 line SVG icons for media and playback.", "amountCents": 2900, "currency": "USD" },
+  { "id": "complete-suite", "name": "Complete Suite", "description": "All icon sets: 800+ icons with lifetime updates.", "amountCents": 9900, "currency": "USD" }
+]

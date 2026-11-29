@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Check the status of your notIcons order.">
+  <title>Order status — notIcons</title>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script src="/js/navigation.js" defer></script>
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/checkout-success.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/index.html" class="logo logo-image" aria-label="notIcons home"><img src="/assets/brand.svg" alt="notIcons"></a>
+      <ul class="nav-links" id="primary-navigation">
+        <li><a href="/index.html#icons">Icons</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/checkout.html" class="nav-cart">Checkout</a></li>
+        <li><button class="theme-toggle" type="button" aria-pressed="false">Light mode</button></li>
+      </ul>
+      <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="primary-navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1 id="checkout-title">Checking your order</h1>
+        <p id="checkout-message" role="status" aria-live="polite">Please wait while we verify your Polar checkout.</p>
+      </div>
+    </section>
+    <section class="page-content">
+      <div class="container">
+        <div class="form-panel content-narrow">
+          <p id="checkout-product" hidden></p>
+          <p id="checkout-total" hidden></p>
+          <button id="refresh-checkout" class="btn" type="button" hidden>Check status again</button>
+          <p><a class="btn" href="/index.html#icons">Continue browsing icons</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-bottom">
+      <span>© 2026 notIcons. All rights reserved.</span>
+      <span><a href="/contact.html">Contact</a> · <a href="/index.html">Home</a></span>
+    </div>
+  </footer>
+</body>
+</html>
