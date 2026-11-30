@@ -28,47 +28,114 @@
   </header>
 
   <main>
-    <section class="page-hero">
+    <section class="page-hero checkout-hero">
       <div class="container">
-        <h1>Checkout</h1>
-        <p>Choose an icon set and complete your secure payment through Polar.</p>
+        <p class="checkout-eyebrow">notIcons store</p>
+        <h1>Complete your order</h1>
+        <p>Choose your icon collection, add your delivery email, then finish securely with Polar.</p>
+        <ol class="checkout-progress" aria-label="Checkout progress">
+          <li class="is-current" aria-current="step"><span>01</span> Your order</li>
+          <li><span>02</span> Secure payment</li>
+          <li><span>03</span> Confirmation</li>
+        </ol>
       </div>
     </section>
 
     <section class="page-content">
-      <div class="container">
-        <div class="checkout-grid">
-          <div class="form-panel">
-            <form id="checkout-form" class="form-grid">
-              <h2>Your order</h2>
-              <fieldset class="form-field checkout-product-field">
-                <legend>Choose an icon set</legend>
-                <div id="checkout-products" class="checkout-product-list" aria-live="polite">
-                  <p>Loading icon sets…</p>
-                </div>
-              </fieldset>
-              <div class="form-field">
-                <label for="customer-name">Name</label>
-                <input id="customer-name" name="customerName" type="text" autocomplete="name" maxlength="100">
-              </div>
-              <div class="form-field">
-                <label for="customer-email">Email for digital delivery</label>
-                <input id="customer-email" name="customerEmail" type="email" autocomplete="email" maxlength="254" required>
-              </div>
-              <p class="form-notice">Your order will be recorded securely. Digital files are currently fulfilled manually after payment confirmation.</p>
-              <button type="submit" class="btn">Continue to secure checkout</button>
-              <p id="checkout-status" class="form-status" role="status" aria-live="polite"></p>
-            </form>
-          </div>
+      <div class="container checkout-container">
+        <div class="checkout-layout">
+          <form id="checkout-form" class="checkout-panel">
+            <div class="checkout-panel-heading">
+              <span class="checkout-step-label"><span>1</span> Order details</span>
+              <h2>Choose your collection</h2>
+              <p>Every collection is a one-time purchase, fulfilled after payment confirmation.</p>
+            </div>
 
-          <aside class="info-card">
-            <h2>What happens next?</h2>
-            <ol>
-              <li>Review your order and continue to Polar's hosted checkout.</li>
-              <li>After payment, we'll verify the checkout and record your order.</li>
-              <li>Digital files are currently fulfilled manually.</li>
-            </ol>
-            <p class="form-notice">Your payment details are handled by Polar's secure hosted checkout, never by this site.</p>
+            <fieldset class="checkout-product-field">
+              <legend>Select an icon set</legend>
+              <div id="checkout-products" class="checkout-product-list" aria-live="polite">
+                <p>Loading icon sets…</p>
+              </div>
+            </fieldset>
+
+            <div class="checkout-divider"></div>
+
+            <div class="checkout-contact-heading">
+              <span class="checkout-step-label"><span>2</span> Delivery details</span>
+              <h3>Where should we send your order?</h3>
+            </div>
+            <div class="checkout-contact-fields">
+              <div class="form-field">
+                <label for="customer-name">Name <span>Optional</span></label>
+                <input id="customer-name" name="customerName" type="text" autocomplete="name" maxlength="100" placeholder="Your name">
+              </div>
+              <div class="form-field">
+                <label for="customer-email">Email for delivery</label>
+                <input id="customer-email" name="customerEmail" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn checkout-submit">
+              <span>Continue to secure payment</span>
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M4.25 10h11.5m-4.5-4.5 4.5 4.5-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <p class="checkout-payment-note">
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M5.75 8V5.75a4.25 4.25 0 0 1 8.5 0V8m-9.5 0h10.5c.69 0 1.25.56 1.25 1.25v7c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-7C3.5 8.56 4.06 8 4.75 8Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              Payment is handled securely on Polar. Your card details never touch this site.
+            </p>
+            <p id="checkout-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <aside class="checkout-summary" aria-labelledby="checkout-summary-title">
+            <div class="checkout-summary-top">
+              <h2 id="checkout-summary-title">Order summary</h2>
+              <span class="checkout-secure-badge">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
+                  <path d="M4.5 6.5V4.75a3.5 3.5 0 0 1 7 0V6.5m-8 0h9c.55 0 1 .45 1 1v5c0 .55-.45 1-1 1h-9c-.55 0-1-.45-1-1v-5c0-.55.45-1 1-1Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                </svg>
+                Secure
+              </span>
+            </div>
+
+            <div class="checkout-summary-product" aria-live="polite">
+              <div class="checkout-summary-art" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span>
+              </div>
+              <div class="checkout-summary-copy">
+                <span class="checkout-summary-caption">Selected collection</span>
+                <h3 id="summary-product-name">Choose a collection</h3>
+                <p id="summary-product-description">Your selected icon set will appear here.</p>
+              </div>
+            </div>
+
+            <div class="checkout-summary-lines">
+              <div><span>Collection</span><strong id="summary-product-price">—</strong></div>
+              <div><span>Purchase type</span><strong>One-time</strong></div>
+            </div>
+            <div class="checkout-summary-total">
+              <span>Total due</span>
+              <strong id="summary-total">—</strong>
+            </div>
+            <p class="checkout-tax-note">Any applicable tax is calculated securely at checkout.</p>
+
+            <div class="checkout-summary-footer">
+              <div class="checkout-trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path d="M5.75 8V5.75a4.25 4.25 0 0 1 8.5 0V8m-9.5 0h10.5c.69 0 1.25.56 1.25 1.25v7c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-7C3.5 8.56 4.06 8 4.75 8Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <strong>Protected payment</strong>
+                <p>You’ll complete your purchase on Polar’s encrypted checkout.</p>
+              </div>
+            </div>
+            <p class="checkout-fulfillment-note">Digital orders are currently fulfilled manually after payment confirmation.</p>
           </aside>
         </div>
       </div>

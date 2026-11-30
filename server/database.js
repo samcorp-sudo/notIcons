@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 const { Pool } = require('pg');
+const { attachDatabasePool } = require('@vercel/functions');
 
 const POSTGRES_MIGRATION_PATH = path.join(__dirname, 'migrations', '001_initial_schema.sql');
 const POSTGRES_POLAR_MIGRATION_PATH = path.join(__dirname, 'migrations', '002_polar_checkout.sql');
@@ -93,6 +94,9 @@ function createPostgresDatabase(databaseUrl) {
     connectionTimeoutMillis: 10000,
     idleTimeoutMillis: 30000
   });
+  if (process.env.VERCEL === '1') {
+    attachDatabasePool(pool);
+  }
 
   return {
     pool,

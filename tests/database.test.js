@@ -2,7 +2,7 @@
 
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { toPostgresPlaceholders } = require('./database');
+const { toPostgresPlaceholders } = require('../server/database');
 
 test('Postgres adapter translates placeholders and SQLite date expressions', () => {
   const sql = 'SELECT date(verified_at) AS date FROM orders WHERE status = ? AND date(verified_at) BETWEEN ? AND ?';

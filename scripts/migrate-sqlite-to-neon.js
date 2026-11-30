@@ -3,7 +3,7 @@
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 const { Pool } = require('pg');
-const { createPostgresDatabase } = require('../api/database');
+const { createPostgresDatabase } = require('../server/database');
 
 function getMigrationConnectionString() {
   const configuredUrl = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;

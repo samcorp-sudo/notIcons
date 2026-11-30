@@ -3,6 +3,10 @@
 const checkoutForm = document.querySelector('#checkout-form');
 const checkoutStatus = document.querySelector('#checkout-status');
 const productList = document.querySelector('#checkout-products');
+const summaryProductName = document.querySelector('#summary-product-name');
+const summaryProductDescription = document.querySelector('#summary-product-description');
+const summaryProductPrice = document.querySelector('#summary-product-price');
+const summaryTotal = document.querySelector('#summary-total');
 
 class CheckoutResponseError extends Error {
   constructor(status, detail) {
@@ -48,6 +52,20 @@ function formatPrice(amountCents, currency) {
   }).format(amountCents / 100);
 }
 
+function updateOrderSummary(products) {
+  const selectedProductId = productList.querySelector('input[name="productId"]:checked')?.value;
+  const product = products.find((item) => item.id === selectedProductId);
+  if (!product) {
+    return;
+  }
+
+  const price = formatPrice(product.amountCents, product.currency);
+  summaryProductName.textContent = product.name;
+  summaryProductDescription.textContent = product.description;
+  summaryProductPrice.textContent = price;
+  summaryTotal.textContent = price;
+}
+
 async function loadProducts() {
   const response = await fetch('/data/catalog.json', { headers: { Accept: 'application/json' } });
   const products = await readJsonResponse(response);
@@ -85,9 +103,12 @@ async function loadProducts() {
     label.append(input, details);
     productList.append(label);
   });
+
+  productList.addEventListener('change', () => updateOrderSummary(products));
+  updateOrderSummary(products);
 }
 
-if (checkoutForm && checkoutStatus && productList) {
+if (checkoutForm && checkoutStatus && productList && summaryProductName && summaryProductDescription && summaryProductPrice && summaryTotal) {
   loadProducts().catch((error) => {
     showCheckoutError(error);
     checkoutForm.querySelector('button[type="submit"]').disabled = true;

@@ -373,10 +373,14 @@ function createServer(options = {}) {
     ? { dbPath: options.dbPath }
     : {
         databaseUrl: options.databaseUrl || process.env.DATABASE_URL,
-        dbPath: process.env.ORDERS_DB_PATH || path.join(__dirname, 'data', 'orders.sqlite')
+        dbPath: process.env.ORDERS_DB_PATH || path.join(PROJECT_ROOT, 'api', 'data', 'orders.sqlite')
       };
   const databasePromise = createDatabase(databaseOptions);
-  const production = (options.nodeEnv || process.env.NODE_ENV) === 'production';
+  const vercelEnvironment = process.env.VERCEL_ENV;
+  const runtimeEnvironment = vercelEnvironment
+    ? (vercelEnvironment === 'production' ? 'production' : 'development')
+    : options.nodeEnv || process.env.NODE_ENV;
+  const production = runtimeEnvironment === 'production';
   const polarProductIds = new Map(PRODUCTS.map((product) => {
     const configuredId = Object.hasOwn(options, 'polarProductIds')
       ? (options.polarProductIds && options.polarProductIds[product.id]) || null
@@ -393,8 +397,9 @@ function createServer(options = {}) {
     ? options.polarWebhookSecret
     : process.env.POLAR_WEBHOOK_SECRET;
   const webhookValidator = options.validatePolarWebhook || validatePolarWebhook;
+  const vercelBaseUrl = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null;
   const configuredPublicBaseUrl = getPublicBaseUrl(
-    Object.hasOwn(options, 'publicBaseUrl') ? options.publicBaseUrl : process.env.APP_BASE_URL,
+    Object.hasOwn(options, 'publicBaseUrl') ? options.publicBaseUrl : process.env.APP_BASE_URL || vercelBaseUrl,
     production
   );
   const configuredSuccessUrl = Object.hasOwn(options, 'polarSuccessUrl')
@@ -419,9 +424,9 @@ function createServer(options = {}) {
   );
   const allowOrderRequest = makeRateLimiter(10, 15 * 60 * 1000);
   const allowLogin = makeRateLimiter(5, 15 * 60 * 1000);
-  const secureCookies = production;
+  const secureCookies = production || Boolean(process.env.VERCEL);
 
-  const server = http.createServer(async (request, response) => {
+  const handleRequest = async (request, response) => {
     setSecurityHeaders(response);
 
     try {
@@ -794,9 +799,11 @@ function createServer(options = {}) {
       console.error('Request failed:', error);
       sendJson(response, 500, { error: 'The server could not complete this request.' });
     }
-  });
+  };
+  const server = http.createServer(handleRequest);
 
   server.databaseReady = databasePromise;
+  server.handleRequest = handleRequest;
   server.on('close', () => {
     databasePromise.then((database) => database.close()).catch((error) => {
       console.error('Database shutdown failed:', error.message);

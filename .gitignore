@@ -6,3 +6,4 @@ api/data/*.sqlite-shm
 api/data/*.sqlite-wal
 node_modules/
 .neon
+/public/

@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
-const { createServer } = require('./server');
+const { createServer } = require('../server/http-server');
 
 const ADMIN_USERNAME = 'test-admin';
 const ADMIN_PASSWORD = 'a-private-test-password-2026';

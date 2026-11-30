@@ -18,7 +18,7 @@ Customer authentication and subscriptions are not implemented. Checkout metadata
 - `pages/admin.html` is the private-facing admin interface. The API requires sign-in before it returns order data.
 - `css/main.css` contains shared storefront styles; `css/pages.css` contains information, checkout, and admin page styles.
 - `js/` contains browser-only behavior: shared navigation, contact validation, checkout requests, admin requests, and the placeholder newsletter handler.
-- `api/` contains the Node.js HTTP server, product catalog, validation, SQLite storage, and admin API.
+- `api/` contains the Vercel catch-all function. Shared HTTP server, database, and catalog code live in `server/`, with integration tests under `tests/`.
 - `data/catalog.json` is the shared product list used by both the checkout page and the server-side API.
 - `payment-gateway/polar.js` configures the official Polar SDK and verifies webhook signatures.
 - `validation/order.js` contains checkout input validation, separate from database and HTTP handling.
@@ -28,7 +28,7 @@ Customer authentication and subscriptions are not implemented. Checkout metadata
 
 ## Run locally
 
-1. Use Node.js 22.13 or newer (the server uses Node's built-in `node:sqlite`).
+1. Use Node.js 22.13 or newer (the local server uses Node's built-in `node:sqlite`).
 2. Copy `.env.example` to `.env`.
 3. Replace `ADMIN_USERNAME` and `ADMIN_PASSWORD` with private values. The password must be at least 14 characters. Do not commit `.env`.
 4. Configure the Polar environment variables described above and set the product IDs only for icon sets you are ready to sell.
@@ -36,7 +36,7 @@ Customer authentication and subscriptions are not implemented. Checkout metadata
 6. Open `http://127.0.0.1:4174/pages/admin.html` and sign in with the configured admin credentials.
 7. Run `npm test` for the API checks.
 
-The order database is created at `api/data/orders.sqlite`. Back it up securely and restrict access to the server and its backups because it contains customer names and email addresses.
+The local order database is created at `api/data/orders.sqlite`. Back it up securely and restrict access to the server and its backups because it contains customer names and email addresses.
 
 ## Historical Wise QR flow (superseded)
 
@@ -53,6 +53,25 @@ Do not treat a submitted reference as proof of payment. The project has no Wise 
 ## Contact page status
 
 The contact form currently validates fields in the browser only. It does not submit, email, or save the message. Connect a server-side contact endpoint or trusted form provider before changing the page to imply messages are delivered.
+
+## Deploy the full app to Vercel
+
+The repository's `vercel.json` builds a whitelisted static site into `public/` and routes `/checkout/success` to the confirmation page. The build does not copy server code, environment files, or SQLite databases into the public output. Vercel runs the API through one catch-all Node.js Function under `api/`; the shared server modules and tests are kept outside that directory.
+
+Use the repository root as the Vercel Root Directory, Node.js 22.13 or newer, and `npm install` as the install command. The build command is `npm run build`; the output directory is `public` and is set by `vercel.json`.
+
+Configure these Vercel environment variables:
+
+- `DATABASE_URL`: pooled Neon PostgreSQL connection string. Vercel must use PostgreSQL; its function filesystem is not a persistent SQLite database.
+- `ADMIN_USERNAME` and `ADMIN_PASSWORD`: unique production credentials; the password must be at least 14 characters.
+- `POLAR_ACCESS_TOKEN`, `POLAR_WEBHOOK_SECRET`, and each `POLAR_PRODUCT_ID_*` for products you sell.
+- `NODEJS_HELPERS=0`: disable Vercel's request helpers so the API can read raw request streams, including Polar webhook bodies used for signature verification.
+- `APP_BASE_URL` is optional. When unset, the API derives the deployment origin from Vercel's `VERCEL_URL`.
+- Set `APP_BASE_URL`, `POLAR_SUCCESS_URL`, and `POLAR_RETURN_URL` for Production only if you want explicit URLs. When unset, the API derives the origin from Vercel's `VERCEL_URL`. The success URL must preserve the literal uppercase `{CHECKOUT_ID}`, for example `https://your-domain.example/checkout/success?checkout_id={CHECKOUT_ID}`. The return URL should point to `https://your-domain.example/checkout.html`.
+
+Use sandbox Polar credentials/product IDs for Preview deployments and live credentials/product IDs for Production. The API selects the sandbox for Preview and live Polar for Production. Configure the Polar webhook to call `https://your-domain.example/api/webhooks/polar`.
+
+If existing local orders need to be retained, migrate them to Neon with `npm run db:migrate-sqlite` before deploying; the migration command uses a direct Neon connection, while the app uses the pooled `DATABASE_URL`.
 
 ## Before deployment
 
@@ -92,6 +111,6 @@ The admin page uses a responsive light dashboard layout inspired by the supplied
 
 ## Neon PostgreSQL database — added 2026-11-29 14:13:05 +08:00
 
-The long-running Node API uses the `pg` connection pool and `DATABASE_URL` when present; Neon pooled URLs are intended for application queries. Without `DATABASE_URL`, local development and tests continue to use SQLite. The versioned Postgres schema lives in `api/migrations/001_initial_schema.sql` and is initialized idempotently when the API starts.
+The Node API uses the `pg` connection pool and `DATABASE_URL` when present; Neon pooled URLs are intended for application queries. Without `DATABASE_URL`, local development and tests continue to use SQLite. The versioned Postgres schema lives in `server/migrations/001_initial_schema.sql` and is initialized idempotently when the API starts.
 
 To copy existing local orders to Neon, run `npm run db:migrate-sqlite`. This reads `api/data/orders.sqlite`, uses a direct Neon connection (it removes `-pooler` from the supplied endpoint unless `DATABASE_URL_UNPOOLED` is set), preserves matching Neon order IDs without overwriting them, and does not copy admin sessions. Keep the connection string in ignored `.env`; do not commit it. The Neon CLI project is linked in ignored `.neon`; `neon deploy` still requires a separate `neon login` because this workspace could not start the browser sign-in.
