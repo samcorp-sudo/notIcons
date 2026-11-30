@@ -63,7 +63,7 @@ test('Polar checkout is created, verified, and persisted from a signed order web
     },
     publicBaseUrl: 'https://noticons.example',
     polarSuccessUrl: 'https://noticons.example/checkout/success?checkout_id={CHECKOUT_ID}',
-    polarReturnUrl: 'https://noticons.example/checkout.html',
+    polarReturnUrl: 'https://noticons.example/checkout',
     nodeEnv: 'production'
   });
   const baseUrl = await listen(server);
@@ -94,7 +94,7 @@ test('Polar checkout is created, verified, and persisted from a signed order web
   assert.deepEqual(checkoutPayload, { url: 'https://checkout.polar.sh/session/example' });
   assert.equal(checkoutRequest.products[0], POLAR_PRODUCT_ID);
   assert.equal(checkoutRequest.success_url, 'https://noticons.example/checkout/success?checkout_id={CHECKOUT_ID}');
-  assert.equal(checkoutRequest.return_url, 'https://noticons.example/checkout.html');
+  assert.equal(checkoutRequest.return_url, 'https://noticons.example/checkout');
   assert.equal(checkoutRequest.customer_name, 'Test Buyer');
   assert.equal(checkoutRequest.customer_email, 'buyer@example.com');
   assert.equal(checkoutRequest.allow_discount_codes, true);
@@ -241,4 +241,26 @@ test('checkout rejects unconfigured products and permits checkout email to be om
   });
   assert.equal(response.status, 503);
   assert.match((await response.json()).error, /not configured/);
+});
+
+test('clean page routes serve content and redirect legacy HTML URLs', async (t) => {
+  const server = createServer({
+    dbPath: ':memory:',
+    adminUsername: ADMIN_USERNAME,
+    adminPassword: ADMIN_PASSWORD,
+    nodeEnv: 'test'
+  });
+  const baseUrl = await listen(server);
+  t.after(() => close(server));
+
+  const cleanPage = await fetch(`${baseUrl}/about`);
+  assert.equal(cleanPage.status, 200);
+  assert.match(await cleanPage.text(), /About — notIcons/);
+
+  const legacyPage = await fetch(`${baseUrl}/about.html?source=legacy`, { redirect: 'manual' });
+  assert.equal(legacyPage.status, 308);
+  assert.equal(legacyPage.headers.get('location'), '/about?source=legacy');
+
+  const legacyHome = await fetch(`${baseUrl}/index.html`, { redirect: 'manual' });
+  assert.equal(legacyHome.headers.get('location'), '/');
 });

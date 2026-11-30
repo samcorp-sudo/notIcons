@@ -66,8 +66,8 @@ Configure these Vercel environment variables:
 - `ADMIN_USERNAME` and `ADMIN_PASSWORD`: unique production credentials; the password must be at least 14 characters.
 - `POLAR_ACCESS_TOKEN`, `POLAR_WEBHOOK_SECRET`, and each `POLAR_PRODUCT_ID_*` for products you sell.
 - `NODEJS_HELPERS=0`: disable Vercel's request helpers so the API can read raw request streams, including Polar webhook bodies used for signature verification.
-- `APP_BASE_URL` is optional. When unset, the API derives the deployment origin from Vercel's `VERCEL_URL`.
-- Set `APP_BASE_URL`, `POLAR_SUCCESS_URL`, and `POLAR_RETURN_URL` for Production only if you want explicit URLs. When unset, the API derives the origin from Vercel's `VERCEL_URL`. The success URL must preserve the literal uppercase `{CHECKOUT_ID}`, for example `https://your-domain.example/checkout/success?checkout_id={CHECKOUT_ID}`. The return URL should point to `https://your-domain.example/checkout.html`.
+- `APP_BASE_URL` is optional. When unset, the API derives the deployment origin from Vercel's `VERCEL_URL`. Public pages use clean URLs such as `/checkout` and `/about`; Vercel redirects old `.html` paths.
+- Set `APP_BASE_URL`, `POLAR_SUCCESS_URL`, and `POLAR_RETURN_URL` for Production only if you want explicit URLs. When unset, the API derives the origin from Vercel's `VERCEL_URL`. The success URL must preserve the literal uppercase `{CHECKOUT_ID}`, for example `https://your-domain.example/checkout/success?checkout_id={CHECKOUT_ID}`. The return URL should point to `https://your-domain.example/checkout`.
 
 Use sandbox Polar credentials/product IDs for Preview deployments and live credentials/product IDs for Production. The API selects the sandbox for Preview and live Polar for Production. Configure the Polar webhook to call `https://your-domain.example/api/webhooks/polar`.
 

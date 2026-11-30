@@ -14,6 +14,7 @@ test('Vercel build copies the storefront without server or database files', (t) 
   buildStaticSite(temporaryDirectory);
 
   assert.equal(fs.existsSync(path.join(temporaryDirectory, 'index.html')), true);
+  assert.equal(fs.existsSync(path.join(temporaryDirectory, 'assets', 'favicon.svg')), true);
   assert.equal(fs.existsSync(path.join(temporaryDirectory, 'pages', 'admin.html')), true);
   assert.equal(fs.existsSync(path.join(temporaryDirectory, 'data', 'catalog.json')), true);
   assert.equal(fs.existsSync(path.join(temporaryDirectory, 'api')), false);

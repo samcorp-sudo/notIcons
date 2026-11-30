@@ -343,7 +343,8 @@ function clearSessionCookie(response, secureCookies) {
 }
 
 function sendStaticFile(response, pathname) {
-  const relativePath = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  const requestedPath = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  const relativePath = path.extname(requestedPath) ? requestedPath : `${requestedPath}.html`;
   const fullPath = path.resolve(PROJECT_ROOT, relativePath);
   const pathFromRoot = path.relative(PROJECT_ROOT, fullPath);
   if (pathFromRoot.startsWith('..') || path.isAbsolute(pathFromRoot)) {
@@ -418,7 +419,7 @@ function createServer(options = {}) {
     true
   );
   const returnUrl = getPolarUrl(
-    Object.hasOwn(options, 'polarReturnUrl') ? options.polarReturnUrl : process.env.POLAR_RETURN_URL || (publicBaseUrl && `${publicBaseUrl}/checkout.html`),
+    Object.hasOwn(options, 'polarReturnUrl') ? options.polarReturnUrl : process.env.POLAR_RETURN_URL || (publicBaseUrl && `${publicBaseUrl}/checkout`),
     production,
     publicBaseUrl
   );
@@ -781,6 +782,17 @@ function createServer(options = {}) {
       }
 
       if (request.method === 'GET') {
+        if (/\.html$/i.test(pathname)) {
+          const requestUrl = new URL(request.url, 'http://localhost');
+          const cleanPath = pathname.slice(0, -'.html'.length);
+          const location = cleanPath === '/index' ? '/' : cleanPath;
+          response.writeHead(308, {
+            'Cache-Control': 'no-store',
+            Location: `${location}${requestUrl.search}`
+          });
+          response.end();
+          return;
+        }
         sendStaticFile(response, pathname);
         return;
       }
