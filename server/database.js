@@ -8,6 +8,7 @@ const { attachDatabasePool } = require('@vercel/functions');
 
 const POSTGRES_MIGRATION_PATH = path.join(__dirname, 'migrations', '001_initial_schema.sql');
 const POSTGRES_POLAR_MIGRATION_PATH = path.join(__dirname, 'migrations', '002_polar_checkout.sql');
+const POSTGRES_ADMIN_MIGRATION_PATH = path.join(__dirname, 'migrations', '003_admin_users.sql');
 
 function createSqliteDatabase(dbPath) {
   if (dbPath !== ':memory:') {
@@ -37,6 +38,12 @@ function createSqliteDatabase(dbPath) {
       token_hash TEXT PRIMARY KEY,
       csrf_hash TEXT NOT NULL,
       expires_at INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS admin_users (
+      id TEXT PRIMARY KEY,
+      username TEXT NOT NULL UNIQUE,
+      password_hash TEXT NOT NULL,
+      created_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS orders_created_at_idx ON orders(created_at DESC);
     CREATE INDEX IF NOT EXISTS orders_status_idx ON orders(status);
@@ -117,6 +124,8 @@ function createPostgresDatabase(databaseUrl) {
       await pool.query(migration);
       const polarMigration = fs.readFileSync(POSTGRES_POLAR_MIGRATION_PATH, 'utf8');
       await pool.query(polarMigration);
+      const adminMigration = fs.readFileSync(POSTGRES_ADMIN_MIGRATION_PATH, 'utf8');
+      await pool.query(adminMigration);
     },
     close: () => pool.end()
   };

@@ -30,7 +30,7 @@ Customer authentication and subscriptions are not implemented. Checkout metadata
 
 1. Use Node.js 22.13 or newer (the local server uses Node's built-in `node:sqlite`).
 2. Copy `.env.example` to `.env`.
-3. Replace `ADMIN_USERNAME` and `ADMIN_PASSWORD` with private values. The password must be at least 14 characters. Do not commit `.env`.
+3. Replace `ADMIN_USERNAME` and `ADMIN_PASSWORD` with private values. The password must be at least 14 characters. On the first startup only, these values create the admin account in the database; its password is stored as a scrypt hash. Later logins use the database account, and changing these environment variables does not overwrite it. Do not commit `.env`.
 4. Configure the Polar environment variables described above and set the product IDs only for icon sets you are ready to sell.
 5. Run `npm start` and open `http://127.0.0.1:4174`.
 6. Open `http://127.0.0.1:4174/pages/admin.html` and sign in with the configured admin credentials.
@@ -63,7 +63,7 @@ Use the repository root as the Vercel Root Directory, Node.js 22.13 or newer, an
 Configure these Vercel environment variables:
 
 - `DATABASE_URL`: pooled Neon PostgreSQL connection string. Vercel must use PostgreSQL; its function filesystem is not a persistent SQLite database.
-- `ADMIN_USERNAME` and `ADMIN_PASSWORD`: unique production credentials; the password must be at least 14 characters.
+- `ADMIN_USERNAME` and `ADMIN_PASSWORD`: used to create the first admin account if the database has none; the password must be at least 14 characters. The database account is authoritative afterward, and changing these variables does not reset its password.
 - `POLAR_ACCESS_TOKEN`, `POLAR_WEBHOOK_SECRET`, and each `POLAR_PRODUCT_ID_*` for products you sell.
 - `NODEJS_HELPERS=0`: disable Vercel's request helpers so the API can read raw request streams, including Polar webhook bodies used for signature verification.
 - `APP_BASE_URL` is optional. When unset, the API derives the deployment origin from Vercel's `VERCEL_URL`. Public pages use clean URLs such as `/checkout` and `/about`; Vercel redirects old `.html` paths.

@@ -6,6 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
 const { createServer } = require('../server/http-server');
+const { createDatabase } = require('../server/database');
 
 const ADMIN_USERNAME = 'test-admin';
 const ADMIN_PASSWORD = 'a-private-test-password-2026';
@@ -243,6 +244,53 @@ test('checkout rejects unconfigured products and permits checkout email to be om
   assert.match((await response.json()).error, /not configured/);
 });
 
+test('admin login bootstraps once and verifies credentials from the database', async (t) => {
+  const temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'noticons-admin-'));
+  const dbPath = path.join(temporaryDirectory, 'orders.sqlite');
+  let server;
+  t.after(async () => {
+    if (server) {
+      await close(server);
+    }
+    fs.rmSync(temporaryDirectory, { recursive: true, force: true });
+  });
+
+  async function startServer(adminUsername, adminPassword) {
+    server = createServer({
+      dbPath,
+      adminUsername,
+      adminPassword,
+      nodeEnv: 'test'
+    });
+    return listen(server);
+  }
+
+  async function signIn(baseUrl, username, password) {
+    return fetch(`${baseUrl}/api/admin/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+  }
+
+  const originalPassword = 'original-private-test-password';
+  const firstUrl = await startServer(ADMIN_USERNAME, originalPassword);
+  assert.equal((await signIn(firstUrl, ADMIN_USERNAME, originalPassword)).status, 200);
+
+  const database = await createDatabase({ dbPath });
+  const storedAdmin = await database.get('SELECT username, password_hash FROM admin_users WHERE id = ?', 'primary');
+  assert.equal(storedAdmin.username, ADMIN_USERNAME);
+  assert.match(storedAdmin.password_hash, /^scrypt\$[A-Za-z0-9_-]+\$[A-Za-z0-9_-]+$/);
+  assert.notEqual(storedAdmin.password_hash, originalPassword);
+  await database.close();
+
+  await close(server);
+  server = null;
+  const secondUrl = await startServer('changed-admin', 'changed-private-test-password');
+  assert.equal((await signIn(secondUrl, ADMIN_USERNAME, originalPassword)).status, 200);
+  assert.equal((await signIn(secondUrl, 'changed-admin', 'changed-private-test-password')).status, 401);
+});
+
 test('clean page routes serve content and redirect legacy HTML URLs', async (t) => {
   const server = createServer({
     dbPath: ':memory:',
@@ -263,4 +311,13 @@ test('clean page routes serve content and redirect legacy HTML URLs', async (t) 
 
   const legacyHome = await fetch(`${baseUrl}/index.html`, { redirect: 'manual' });
   assert.equal(legacyHome.headers.get('location'), '/');
+
+  for (const maliciousPath of [
+    '/%2fattacker.example/path.html?source=x',
+    '/%5c%5cattacker.example/path.html?source=x'
+  ]) {
+    const maliciousRedirect = await fetch(`${baseUrl}${maliciousPath}`, { redirect: 'manual' });
+    assert.equal(maliciousRedirect.status, 400);
+    assert.equal(maliciousRedirect.headers.get('location'), null);
+  }
 });

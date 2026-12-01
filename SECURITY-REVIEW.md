@@ -16,33 +16,17 @@
 
 ### Status
 
-Confirmed locally in the repository's Node server. Public Vercel-site exploitability was not verified.
-
-At the time of review, `/checkout` returned `404` while `/checkout.html` returned `200`, so the deployed routing did not match the repository's clean-URL behavior.
+Fixed in the repository's Node server. Redirect targets are resolved against a fixed same-origin base and rejected if URL parsing would change the origin. Regression tests cover encoded forward-slash and backslash attempts. Public Vercel-site exploitability was not verified.
 
 ### Problem
 
-The legacy `.html` redirect in `server/http-server.js` derives `Location` directly from the decoded request path. If the pathname is encoded so that `cleanPath` begins with `//`, browsers may interpret the header value as a protocol-relative redirect to another host.
+Previously, the legacy `.html` redirect in `server/http-server.js` derived `Location` directly from the decoded request path. An encoded pathname beginning with `//` could be interpreted as a protocol-relative redirect to another host.
 
-### Non-destructive reproduction
+### Regression coverage
 
-Run the Node server locally, disable redirect following, and inspect the response headers:
+The server test sends encoded slash and backslash paths with redirect following disabled. Both now return `400` without a `Location` header.
 
-```text
-GET /%2fattacker.example/path.html?source=x
-```
+### Fix applied
 
-The local server returned `308` with:
-
-```text
-Location: //attacker.example/path?source=x
-```
-
-This reproduction does not contact the external host.
-
-### Recommended fix
-
-- Reject or sanitize redirect paths beginning with `//`.
-- Build redirects from validated, same-origin canonical paths.
-- Prefer an allowlist of supported pages eligible for `.html` redirects.
-- Add a server test covering protocol-relative redirect attempts.
+- Redirect targets are parsed against a fixed same-origin base before generating the `Location` header.
+- Targets that resolve to another origin are rejected with `400`.

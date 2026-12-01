@@ -4,7 +4,8 @@
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
-const { randomBytes, createHash, timingSafeEqual } = require('node:crypto');
+const { randomBytes, createHash, scrypt, timingSafeEqual } = require('node:crypto');
+const { promisify } = require('node:util');
 const { createDatabase } = require('./database');
 const { getProduct, PRODUCTS, serializeProduct } = require('./catalog');
 const { createPolarClient, getPolarProductId, validatePolarWebhook } = require('../payment-gateway/polar');
@@ -16,6 +17,8 @@ const MAX_BODY_BYTES = 16 * 1024;
 const MAX_WEBHOOK_BODY_BYTES = 256 * 1024;
 const SESSION_LIFETIME_MS = 8 * 60 * 60 * 1000;
 const SESSION_COOKIE = 'admin_session';
+const ADMIN_PASSWORD_HASH_BYTES = 64;
+const scryptAsync = promisify(scrypt);
 const CONTENT_TYPES = new Map([
   ['.css', 'text/css; charset=utf-8'],
   ['.html', 'text/html; charset=utf-8'],
@@ -42,6 +45,53 @@ function sameValue(left, right) {
   const leftBuffer = Buffer.from(left);
   const rightBuffer = Buffer.from(right);
   return leftBuffer.length === rightBuffer.length && timingSafeEqual(leftBuffer, rightBuffer);
+}
+
+async function hashAdminPassword(password) {
+  const salt = randomBytes(16);
+  const passwordHash = await scryptAsync(password, salt, ADMIN_PASSWORD_HASH_BYTES);
+  return `scrypt$${salt.toString('base64url')}$${passwordHash.toString('base64url')}`;
+}
+
+async function verifyAdminPassword(password, storedHash) {
+  const [algorithm, encodedSalt, encodedHash, extra] = storedHash.split('$');
+  if (algorithm !== 'scrypt' || !encodedSalt || !encodedHash || extra !== undefined) {
+    return false;
+  }
+
+  const salt = Buffer.from(encodedSalt, 'base64url');
+  const expectedHash = Buffer.from(encodedHash, 'base64url');
+  if (salt.length !== 16 || expectedHash.length !== ADMIN_PASSWORD_HASH_BYTES) {
+    return false;
+  }
+
+  const actualHash = await scryptAsync(password, salt, expectedHash.length);
+  return timingSafeEqual(actualHash, expectedHash);
+}
+
+async function initializeAdminUser(database, username, password) {
+  const existingAdmin = await database.get('SELECT id FROM admin_users LIMIT 1');
+  if (existingAdmin) {
+    return;
+  }
+  if (
+    typeof username !== 'string' ||
+    username.length === 0 ||
+    typeof password !== 'string' ||
+    password.length < 14
+  ) {
+    throw new Error('Set ADMIN_USERNAME and ADMIN_PASSWORD (at least 14 characters) to initialize the first admin account.');
+  }
+
+  await database.run(
+    `INSERT INTO admin_users (id, username, password_hash, created_at)
+     VALUES (?, ?, ?, ?)
+     ON CONFLICT (id) DO NOTHING`,
+    'primary',
+    username,
+    await hashAdminPassword(password),
+    new Date().toISOString()
+  );
 }
 
 function getPublicBaseUrl(value, production) {
@@ -364,11 +414,8 @@ function sendStaticFile(response, pathname) {
 }
 
 function createServer(options = {}) {
-  const adminUsername = options.adminUsername || process.env.ADMIN_USERNAME;
-  const adminPassword = options.adminPassword || process.env.ADMIN_PASSWORD;
-  if (!adminUsername || !adminPassword || adminPassword.length < 14) {
-    throw new Error('Set ADMIN_USERNAME and ADMIN_PASSWORD (at least 14 characters) before starting the API.');
-  }
+  const adminUsername = Object.hasOwn(options, 'adminUsername') ? options.adminUsername : process.env.ADMIN_USERNAME;
+  const adminPassword = Object.hasOwn(options, 'adminPassword') ? options.adminPassword : process.env.ADMIN_PASSWORD;
 
   const databaseOptions = Object.hasOwn(options, 'dbPath')
     ? { dbPath: options.dbPath }
@@ -376,7 +423,10 @@ function createServer(options = {}) {
         databaseUrl: options.databaseUrl || process.env.DATABASE_URL,
         dbPath: process.env.ORDERS_DB_PATH || path.join(PROJECT_ROOT, 'api', 'data', 'orders.sqlite')
       };
-  const databasePromise = createDatabase(databaseOptions);
+  const databasePromise = createDatabase(databaseOptions).then(async (database) => {
+    await initializeAdminUser(database, adminUsername, adminPassword);
+    return database;
+  });
   const vercelEnvironment = process.env.VERCEL_ENV;
   const runtimeEnvironment = vercelEnvironment
     ? (vercelEnvironment === 'production' ? 'production' : 'development')
@@ -683,7 +733,8 @@ function createServer(options = {}) {
         const body = await readJsonBody(request);
         const username = typeof body.username === 'string' ? body.username : '';
         const password = typeof body.password === 'string' ? body.password : '';
-        if (!sameValue(username, adminUsername) || !sameValue(password, adminPassword)) {
+        const admin = await database.get('SELECT password_hash FROM admin_users WHERE username = ?', username);
+        if (!admin || !(await verifyAdminPassword(password, admin.password_hash))) {
           throw new HttpError(401, 'Username or password is incorrect.');
         }
 
@@ -786,9 +837,13 @@ function createServer(options = {}) {
           const requestUrl = new URL(request.url, 'http://localhost');
           const cleanPath = pathname.slice(0, -'.html'.length);
           const location = cleanPath === '/index' ? '/' : cleanPath;
+          const redirectTarget = new URL(`${location}${requestUrl.search}`, 'http://noticons.invalid');
+          if (redirectTarget.origin !== 'http://noticons.invalid') {
+            throw new HttpError(400, 'Redirect path is invalid.');
+          }
           response.writeHead(308, {
             'Cache-Control': 'no-store',
-            Location: `${location}${requestUrl.search}`
+            Location: `${redirectTarget.pathname}${redirectTarget.search}`
           });
           response.end();
           return;
