@@ -14,6 +14,7 @@ const STATIC_PAGES = [
   'index.html',
   'license.html'
 ];
+const STATIC_FILES = ['robots.txt', 'sitemap.xml'];
 const STATIC_DIRECTORIES = ['assets', 'css', 'js', 'pages'];
 
 function buildStaticSite(outputDirectory = OUTPUT_DIRECTORY) {
@@ -26,6 +27,10 @@ function buildStaticSite(outputDirectory = OUTPUT_DIRECTORY) {
 
   for (const page of STATIC_PAGES) {
     fs.copyFileSync(path.join(PROJECT_ROOT, page), path.join(resolvedOutput, page));
+  }
+
+  for (const file of STATIC_FILES) {
+    fs.copyFileSync(path.join(PROJECT_ROOT, file), path.join(resolvedOutput, file));
   }
 
   for (const directory of STATIC_DIRECTORIES) {
