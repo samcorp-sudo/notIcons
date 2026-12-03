@@ -17,9 +17,19 @@ test('Vercel build copies the storefront without server or database files', (t) 
   assert.equal(fs.existsSync(path.join(temporaryDirectory, 'assets', 'favicon.svg')), true);
   assert.equal(fs.existsSync(path.join(temporaryDirectory, 'assets', 'icon-set-preview.svg')), true);
   const storefrontHtml = fs.readFileSync(path.join(temporaryDirectory, 'index.html'), 'utf8');
+  assert.match(storefrontHtml, /<title>SVG Icon Packs for Apps &amp; Websites \| notIcons<\/title>/);
+  assert.match(storefrontHtml, /<h1>SVG icon packs for apps and websites<\/h1>/);
+  const homepageJsonLd = JSON.parse(storefrontHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const organization = homepageJsonLd['@graph'].find((item) => item['@type'] === 'Organization');
+  assert.equal(organization.founder['@id'], 'https://noticons.vercel.app/about#jacken-james-bongao');
+  const aboutHtml = fs.readFileSync(path.join(temporaryDirectory, 'about.html'), 'utf8');
+  const founderJsonLd = JSON.parse(aboutHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(founderJsonLd.name, 'Jacken James Bongao');
+  assert.match(aboutHtml, /Jacken James Bongao is the founder and web developer behind not<b>Icons<\/b>\./);
   assert.equal((storefrontHtml.match(/class="product-preview-image"/g) || []).length, 8);
   assert.equal(fs.existsSync(path.join(temporaryDirectory, 'pages', 'admin.html')), true);
   assert.equal(fs.existsSync(path.join(temporaryDirectory, 'data', 'catalog.json')), true);
+  assert.equal(fs.existsSync(path.join(temporaryDirectory, 'js', 'privacy.js')), true);
   for (const policyPage of ['privacy-policy.html', 'terms-of-service.html', 'refund-policy.html', 'cookie-policy.html']) {
     assert.equal(fs.existsSync(path.join(temporaryDirectory, policyPage)), true);
   }

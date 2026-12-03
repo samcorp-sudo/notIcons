@@ -314,7 +314,7 @@ test('clean page routes serve content and redirect legacy HTML URLs', async (t) 
 
   const cleanPage = await fetch(`${baseUrl}/about`);
   assert.equal(cleanPage.status, 200);
-  assert.match(await cleanPage.text(), /About — notIcons/);
+  assert.match(await cleanPage.text(), /Jacken James Bongao \| Founder &amp; Web Developer at notIcons/);
 
   for (const [route, heading] of [
     ['/privacy-policy', /Privacy Policy/],
