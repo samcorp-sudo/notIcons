@@ -20,6 +20,7 @@ test('Vercel build copies the storefront without server or database files', (t) 
   assert.equal((storefrontHtml.match(/class="product-preview-image"/g) || []).length, 8);
   assert.equal(fs.existsSync(path.join(temporaryDirectory, 'pages', 'admin.html')), true);
   assert.equal(fs.existsSync(path.join(temporaryDirectory, 'data', 'catalog.json')), true);
+  assert.equal(fs.existsSync(path.join(temporaryDirectory, 'js', 'privacy.js')), true);
   for (const policyPage of ['privacy-policy.html', 'terms-of-service.html', 'refund-policy.html', 'cookie-policy.html']) {
     assert.equal(fs.existsSync(path.join(temporaryDirectory, policyPage)), true);
   }
