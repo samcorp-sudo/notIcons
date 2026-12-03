@@ -21,6 +21,47 @@
   max-width: 900px;
 }
 
+.policy-document h2 {
+  margin-top: 2rem;
+}
+
+.consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  color: #e0e0e0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.consent-check input {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+  margin-top: 0.18rem;
+  accent-color: #ffffff;
+}
+
+.consent-check a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.footer-bottom > span:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
 .changelog-document {
   max-width: 900px;
 }
@@ -326,7 +367,7 @@
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  color: #707070;
+  color: #9a9a9a;
   font-size: 0.78rem;
   font-weight: 550;
 }
@@ -573,7 +614,7 @@
 }
 
 .checkout-contact-fields .form-field input::placeholder {
-  color: #666;
+  color: #b7b7b7;
 }
 
 .checkout-contact-fields .form-field input:focus {
@@ -854,7 +895,7 @@
 
 .admin-page p {
   max-width: none;
-  color: #778497;
+  color: #53647b;
 }
 
 .admin-page a {
@@ -908,7 +949,7 @@
 
 .admin-sidebar-label {
   margin: 0;
-  color: #98a3b2 !important;
+  color: #53647b !important;
   font-size: 0.65rem !important;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -1160,7 +1201,7 @@
 .analytics-metric-note,
 .analytics-empty {
   margin: 0.4rem 0 0;
-  color: #8a96a5 !important;
+  color: #53647b !important;
   font-size: 0.72rem !important;
 }
 
@@ -1327,7 +1368,7 @@
 }
 
 .admin-panel-heading > span {
-  color: #8793a2;
+  color: #53647b;
   font-size: 0.72rem;
 }
 
@@ -1449,7 +1490,7 @@
 
 .order-customer-email {
   margin-top: 0.15rem;
-  color: #8a96a5;
+  color: #53647b;
   font-size: 0.68rem;
 }
 
@@ -1708,7 +1749,7 @@ body[data-theme="light"] .checkout-product-option input:focus-visible + .checkou
 
 body[data-theme="light"] .form-help,
 body[data-theme="light"] .form-notice {
-  color: #778497;
+  color: #53647b;
 }
 
 body[data-theme="light"] .form-status,
@@ -1718,6 +1759,15 @@ body[data-theme="light"] .payment-total {
 
 body[data-theme="light"] .license-document ul {
   color: #53647b;
+}
+
+body[data-theme="light"] .consent-check,
+body[data-theme="light"] .consent-check a {
+  color: #243247;
+}
+
+body[data-theme="light"] .consent-check input {
+  accent-color: #174ea6;
 }
 
 body[data-theme="light"] .changelog-entry {
@@ -1743,7 +1793,7 @@ body[data-theme="light"] .checkout-product-price {
 }
 
 body[data-theme="light"] .checkout-product-description {
-  color: #778497;
+  color: #53647b;
 }
 
 body[data-theme="light"] .checkout-product-option input:checked + .checkout-product-details {
@@ -1817,12 +1867,12 @@ body[data-theme="light"] .checkout-hero > .container > p:not(.checkout-eyebrow) 
 }
 
 body[data-theme="light"] .checkout-progress li {
-  color: #8994a4;
+  color: #53647b;
 }
 
 body[data-theme="light"] .checkout-progress li span {
   border-color: #cbd5e1;
-  color: #78869a;
+  color: #53647b;
 }
 
 body[data-theme="light"] .checkout-progress li.is-current {
@@ -1872,7 +1922,7 @@ body[data-theme="light"] .checkout-product-price {
 
 body[data-theme="light"] .checkout-product-description,
 body[data-theme="light"] .checkout-contact-fields .form-field label span {
-  color: #778497;
+  color: #53647b;
 }
 
 body[data-theme="light"] .checkout-product-option:hover .checkout-product-details {
@@ -1912,7 +1962,7 @@ body[data-theme="light"] .checkout-contact-fields .form-field input:focus {
 }
 
 body[data-theme="light"] .checkout-contact-fields .form-field input::placeholder {
-  color: #9aa5b4;
+  color: #53647b;
 }
 
 body[data-theme="light"] .checkout-submit {
@@ -1929,7 +1979,7 @@ body[data-theme="light"] .checkout-submit:hover {
 
 body[data-theme="light"] .checkout-payment-note,
 body[data-theme="light"] .checkout-payment-note svg {
-  color: #748196;
+  color: #53647b;
 }
 
 body[data-theme="light"] .checkout-summary-top h2,
@@ -1960,7 +2010,7 @@ body[data-theme="light"] .checkout-summary-total > span,
 body[data-theme="light"] .checkout-tax-note,
 body[data-theme="light"] .checkout-fulfillment-note,
 body[data-theme="light"] .checkout-summary-footer p {
-  color: #778497;
+  color: #53647b;
 }
 
 body[data-theme="light"] .checkout-summary-lines strong {

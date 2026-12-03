@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">Original notIcons line icon samples</title>
+  <rect width="1024" height="1024" fill="#f8fafc"/>
+  <g fill="none" stroke="#111827" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+    <path d="M92 150h105l28 30h170v155H92z"/><path d="M92 202h303"/>
+    <path d="M492 150h120l52 52v133H492z"/><path d="M612 150v56h52M526 247h104M526 286h82"/>
+    <rect x="748" y="181" width="180" height="130" rx="18"/><path d="M748 222l90 50 90-50M814 181v-28h48v28"/>
+    <path d="M98 480l95-82 95 82M119 462v112h148V462M174 574v-68h40v68"/>
+    <circle cx="542" cy="485" r="67"/><path d="m591 534 67 67"/>
+    <path d="M802 515v-37a54 54 0 0 1 108 0v37l24 35H778zM844 577a16 16 0 0 0 32 0"/>
+    <path d="M112 782c0-34 34-56 67-56 35 0 68 22 68 56v72H112z"/><circle cx="179" cy="687" r="36"/>
+    <path d="M432 692h144v162H432zM469 737h70M469 778h70M469 819h48"/>
+    <path d="M733 714c0-26 20-46 46-46h105c26 0 46 20 46 46v112c0 26-20 46-46 46H779l-46 37zM774 758h115M774 800h80"/>
+  </g>
+</svg>

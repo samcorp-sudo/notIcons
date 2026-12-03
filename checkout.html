@@ -3,20 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Choose an icon set and pay securely with Polar checkout.">
+  <meta name="description" content="Choose an icon set and continue to Polar's hosted checkout.">
   <meta name="robots" content="noindex, follow">
   <title>Checkout — notIcons</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="stylesheet" href="./css/main.css">
   <link rel="stylesheet" href="./css/pages.css">
   <script src="./js/navigation.js" defer></script>
   <script src="./js/theme.js" defer></script>
   <script src="./js/checkout.js" defer></script>
+  <script src="./js/privacy.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <!-- Shared site navigation; behavior is maintained in js/navigation.js. -->
   <header>
     <div class="container nav">
@@ -32,7 +31,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="page-hero checkout-hero">
       <div class="container">
         <p class="checkout-eyebrow">notIcons store</p>
@@ -80,6 +79,15 @@
               </div>
             </div>
 
+            <label class="consent-check">
+              <input type="checkbox" name="ageConfirmation" required>
+              <span>I confirm that I am at least 18 years old.</span>
+            </label>
+            <label class="consent-check">
+              <input type="checkbox" name="purchaseTerms" required>
+              <span>I agree to the <a href="./terms-of-service">Terms of Service</a> and <a href="./license">License</a>, and have read the <a href="./privacy-policy">Privacy Policy</a>. My email will be used to process and support this order.</span>
+            </label>
+
             <button type="submit" class="btn checkout-submit">
               <span>Continue to secure payment</span>
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
@@ -90,7 +98,7 @@
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
                 <path d="M5.75 8V5.75a4.25 4.25 0 0 1 8.5 0V8m-9.5 0h10.5c.69 0 1.25.56 1.25 1.25v7c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-7C3.5 8.56 4.06 8 4.75 8Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
               </svg>
-              Payment is handled securely on Polar. Your card details never touch this site.
+              Payment is completed on Polar's hosted checkout. This site does not receive card numbers.
             </p>
             <p id="checkout-status" class="form-status" role="status" aria-live="polite"></p>
           </form>
@@ -102,7 +110,7 @@
                 <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
                   <path d="M4.5 6.5V4.75a3.5 3.5 0 0 1 7 0V6.5m-8 0h9c.55 0 1 .45 1 1v5c0 .55-.45 1-1 1h-9c-.55 0-1-.45-1-1v-5c0-.55.45-1 1-1Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
                 </svg>
-                Secure
+                Polar
               </span>
             </div>
 
@@ -127,7 +135,7 @@
               <span>Total due</span>
               <strong id="summary-total">—</strong>
             </div>
-            <p class="checkout-tax-note">Any applicable tax is calculated securely at checkout.</p>
+            <p class="checkout-tax-note">The listed price is before any applicable taxes. Polar shows the final total, including taxes, before you pay.</p>
 
             <div class="checkout-summary-footer">
               <div class="checkout-trust-icon" aria-hidden="true">
@@ -136,8 +144,8 @@
                 </svg>
               </div>
               <div>
-                <strong>Protected payment</strong>
-                <p>You’ll complete your purchase on Polar’s encrypted checkout.</p>
+                <strong>Hosted checkout</strong>
+                <p>You’ll complete payment on Polar’s checkout page.</p>
               </div>
             </div>
             <p class="checkout-fulfillment-note">Digital orders are currently fulfilled manually after payment confirmation.</p>
@@ -149,8 +157,8 @@
 
   <footer>
     <div class="container footer-bottom">
-      <span>© 2026 notIcons. All rights reserved.</span>
-      <span><a href="./contact">Contact</a> · <a href="./">Home</a></span>
+      <span>© 2026 notIcons · Valencia City, Bukidnon, Philippines</span>
+      <span><a href="./privacy-policy">Privacy</a> · <a href="./terms-of-service">Terms</a> · <a href="./refund-policy">Refunds</a> · <a href="./cookie-policy">Cookies</a> · <a href="mailto:support@noticons.com?subject=Unsubscribe%20request">Unsubscribe</a> · <button class="footer-action" type="button" data-cookie-settings>Cookie choices</button></span>
     </div>
   </footer>
 </body>

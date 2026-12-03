@@ -12,6 +12,16 @@ The API uses Polar's sandbox outside `NODE_ENV=production` and production creden
 
 Customer authentication and subscriptions are not implemented. Checkout metadata uses the server-generated order ID, not a client-supplied user ID. Email delivery remains manual.
 
+## Privacy, consent, and storefront dependencies
+
+The storefront collects only the required delivery email and an optional name for a checkout. It sends those details to Polar and stores the order record in Neon. The contact form prepares a message in the visitor's own email application; it does not submit form contents to the site. The placeholder newsletter was removed because no mailing-list provider or subscription-management flow is configured.
+
+The browser loads only first-party scripts and assets. Google Fonts, analytics, advertising pixels, and client-side tracking SDKs are not used. The theme and privacy-notice preferences use browser `localStorage`; the admin area uses an essential HTTP-only session cookie. The cookie notice offers essential storage only.
+
+Server-side integrations are limited to the Polar SDK for hosted checkout and webhook validation, `pg` for PostgreSQL, and `@vercel/functions` for serverless database-pool lifecycle handling. `@neon/config` is used by `neon.ts` for project configuration. The legal pages describe Vercel, Neon, and Polar as providers. Do not add analytics, advertising, fonts, or other third-party browser resources without reviewing their data practices and updating consent and disclosures.
+
+Checkout requires the buyer to confirm they are at least 18 and accept the Terms of Service and asset license; the API rejects requests without both confirmations. Privacy requests and manual unsubscribe requests go to `support@noticons.com`. The operator's full legal name and street address must be supplied before the policy pages are treated as final.
+
 ## Project layout
 
 - `index.html`, `about.html`, `contact.html`, and `checkout.html` are the browser pages.

@@ -3,26 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Track notIcons icon releases, grid refinements, and file library updates.">
+  <meta name="description" content="Current notIcons storefront and order fulfillment information.">
   <link rel="canonical" href="https://noticons.vercel.app/changelog">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="notIcons">
-  <meta property="og:title" content="notIcons Changelog — Icon Set Updates">
-  <meta property="og:description" content="Track notIcons icon releases, grid refinements, and file library updates.">
+  <meta property="og:title" content="notIcons Store Information">
+  <meta property="og:description" content="Current notIcons storefront and order fulfillment information.">
   <meta property="og:url" content="https://noticons.vercel.app/changelog">
   <meta property="og:image" content="https://noticons.vercel.app/assets/brand-cropped.png">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Changelog — notIcons</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <title>Store information — notIcons</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="stylesheet" href="./css/main.css">
   <link rel="stylesheet" href="./css/pages.css">
   <script src="./js/navigation.js" defer></script>
   <script src="./js/theme.js" defer></script>
+  <script src="./js/privacy.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header>
     <div class="container nav">
       <a href="./" class="logo logo-image" aria-label="notIcons home"><img src="./assets/brand.svg" alt="notIcons"></a>
@@ -32,45 +31,31 @@
         <li><a href="./contact">Contact</a></li>
         <li><a href="./checkout" class="nav-cart">Checkout</a></li>
         <li><a href="./license">License</a></li>
-        <li><a href="./changelog" aria-current="page">Changelog</a></li>
+        <li><a href="./changelog" aria-current="page">Store information</a></li>
         <li><button class="theme-toggle" type="button" aria-pressed="false">Light mode</button></li>
       </ul>
       <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-controls="primary-navigation" aria-expanded="false">☰</button>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="page-hero">
       <div class="container">
-        <h1>notIcons Changelog</h1>
-        <p>Track new icon releases, grid refinements, and file library updates.</p>
+        <h1>Store information</h1>
+        <p>Current product, payment, and fulfillment details.</p>
       </div>
     </section>
 
     <section class="page-content">
       <div class="container changelog-document">
-        <article class="changelog-entry" aria-labelledby="changelog-v1">
-          <h2 id="changelog-v1">v1.0.0 — Initial Launch</h2>
-          <p class="changelog-date"><time datetime="2026-11-30">November 30, 2026</time></p>
-          <p>The official debut of <strong>notIcons</strong>—built on a consistent pixel grid with uniform stroke weights for modern web and mobile interfaces.</p>
-
-          <h3>Added</h3>
-          <ul>
-            <li><strong>Core Essentials Pack (36 Icons):</strong> Initial collection covering navigation, files, communication, system controls, and UI actions.</li>
-            <li><strong>Clean SVG Exports:</strong> Optimized, lightweight vector paths ready for direct code integration.</li>
-            <li><strong>Figma Component Library:</strong> Fully organized variants with easy stroke-weight and color overrides.</li>
-            <li><strong>High-Resolution PNGs:</strong> Ready-to-use raster exports for mockups and presentations.</li>
-            <li><strong>Standard Commercial License:</strong> Full personal and commercial usage rights included with every download.</li>
-          </ul>
+        <article class="changelog-entry">
+          <h2>Products</h2>
+          <p>The storefront lists eight SVG icon collections. Each product page shows its current price and description. Review the <a href="./license">license</a> and <a href="./terms-of-service">terms</a> before purchase.</p>
+          <h2>Payments and fulfillment</h2>
+          <p>Checkout is hosted by Polar. After payment confirmation, digital orders are checked and fulfilled manually. No immediate download or fixed delivery time is promised.</p>
+          <h2>Support and refunds</h2>
+          <p>Contact <a href="mailto:support@noticons.com">support@noticons.com</a> with order questions. A refund may be requested within five calendar days; see the <a href="./refund-policy">Refund Policy</a>.</p>
         </article>
-
-        <section class="changelog-roadmap" aria-labelledby="roadmap-title">
-          <h2 id="roadmap-title">Upcoming / In Progress</h2>
-          <ul>
-            <li><strong>v1.1.0:</strong> Expansion pack adding 50+ e-commerce, finance, and analytics icons.</li>
-            <li><strong>v1.2.0:</strong> React &amp; Vue package support for direct NPM installation.</li>
-          </ul>
-        </section>
       </div>
     </section>
   </main>
@@ -78,7 +63,7 @@
   <footer>
     <div class="container footer-bottom">
       <span>© 2026 not<b>Icons</b>. All rights reserved.</span>
-      <span><a href="./contact">Contact</a> · <a href="./license">License</a> · <a href="./">Home</a></span>
+      <span><a href="./privacy-policy">Privacy</a> · <a href="./terms-of-service">Terms</a> · <a href="./refund-policy">Refunds</a> · <a href="./cookie-policy">Cookies</a> · <a href="mailto:support@noticons.com?subject=Unsubscribe%20request">Unsubscribe</a> · <button class="footer-action" type="button" data-cookie-settings>Cookie choices</button></span>
     </div>
   </footer>
 </body>

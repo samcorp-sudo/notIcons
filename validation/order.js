@@ -38,6 +38,9 @@ function validatePolarCheckout(body, getProduct) {
   if (!product) {
     return invalid('Choose a valid icon set.');
   }
+  if (body.ageConfirmed !== true || body.termsAccepted !== true) {
+    return invalid('Confirm that you are at least 18 and accept the purchase terms.');
+  }
   if ((hasName && typeof rawName !== 'string') || (hasEmail && typeof rawEmail !== 'string')) {
     return invalid('Customer name and email must be text.');
   }
@@ -52,7 +55,7 @@ function validatePolarCheckout(body, getProduct) {
     valid: true,
     value: {
       product,
-      customerName: customerName || customerEmail.split('@')[0] || 'Customer',
+      customerName,
       customerEmail
     }
   };

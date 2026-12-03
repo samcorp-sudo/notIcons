@@ -11,8 +11,12 @@ const STATIC_PAGES = [
   'checkout-success.html',
   'checkout.html',
   'contact.html',
+  'cookie-policy.html',
   'index.html',
-  'license.html'
+  'license.html',
+  'privacy-policy.html',
+  'refund-policy.html',
+  'terms-of-service.html'
 ];
 const STATIC_FILES = ['robots.txt', 'sitemap.xml'];
 const STATIC_DIRECTORIES = ['assets', 'css', 'js', 'pages'];

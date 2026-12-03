@@ -80,6 +80,14 @@ test('Polar checkout is created, verified, and persisted from a signed order web
   });
   assert.equal(invalidProduct.status, 400);
 
+  const missingConsents = await fetch(`${baseUrl}/api/checkout`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ productId: 'essentials', customerEmail: 'buyer@example.com' })
+  });
+  assert.equal(missingConsents.status, 400);
+  assert.match((await missingConsents.json()).error, /at least 18 and accept/);
+
   const checkoutResponse = await fetch(`${baseUrl}/api/checkout`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -87,6 +95,8 @@ test('Polar checkout is created, verified, and persisted from a signed order web
       productId: 'essentials',
       customerName: 'Test Buyer',
       email: 'buyer@example.com',
+      ageConfirmed: true,
+      termsAccepted: true,
       userId: 'untrusted-client-user-id'
     })
   });
@@ -211,10 +221,11 @@ test('checkout success verification persists a Polar-paid order when no webhook 
   const createResponse = await fetch(`${baseUrl}/api/checkout`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ productId: 'essentials' })
+    body: JSON.stringify({ productId: 'essentials', ageConfirmed: true, termsAccepted: true })
   });
   assert.equal(createResponse.status, 201);
   assert.equal(Object.hasOwn(createdCheckout, 'customer_email'), false);
+  assert.equal(Object.hasOwn(createdCheckout, 'customer_name'), false);
 
   const verificationResponse = await fetch(`${baseUrl}/api/checkout/${checkoutId}`);
   assert.equal(verificationResponse.status, 200);
@@ -238,7 +249,7 @@ test('checkout rejects unconfigured products and permits checkout email to be om
   const response = await fetch(`${baseUrl}/api/checkout`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ productId: 'essentials' })
+    body: JSON.stringify({ productId: 'essentials', ageConfirmed: true, termsAccepted: true })
   });
   assert.equal(response.status, 503);
   assert.match((await response.json()).error, /not configured/);
@@ -304,6 +315,17 @@ test('clean page routes serve content and redirect legacy HTML URLs', async (t) 
   const cleanPage = await fetch(`${baseUrl}/about`);
   assert.equal(cleanPage.status, 200);
   assert.match(await cleanPage.text(), /About — notIcons/);
+
+  for (const [route, heading] of [
+    ['/privacy-policy', /Privacy Policy/],
+    ['/terms-of-service', /Terms of Service/],
+    ['/refund-policy', /Refund Policy/],
+    ['/cookie-policy', /Cookie &amp; Browser Storage Policy/]
+  ]) {
+    const policyResponse = await fetch(`${baseUrl}${route}`);
+    assert.equal(policyResponse.status, 200);
+    assert.match(await policyResponse.text(), heading);
+  }
 
   const legacyPage = await fetch(`${baseUrl}/about.html?source=legacy`, { redirect: 'manual' });
   assert.equal(legacyPage.status, 308);

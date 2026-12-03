@@ -130,7 +130,9 @@ if (checkoutForm && checkoutStatus && productList && summaryProductName && summa
         body: JSON.stringify({
           productId: checkoutForm.querySelector('input[name="productId"]:checked')?.value,
           customerName: document.querySelector('#customer-name').value,
-          customerEmail: document.querySelector('#customer-email').value
+          customerEmail: document.querySelector('#customer-email').value,
+          ageConfirmed: checkoutForm.querySelector('input[name="ageConfirmation"]').checked,
+          termsAccepted: checkoutForm.querySelector('input[name="purchaseTerms"]').checked
         })
       });
       const checkout = await readJsonResponse(response);

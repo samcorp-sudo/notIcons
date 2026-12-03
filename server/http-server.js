@@ -625,7 +625,7 @@ function createServer(options = {}) {
         try {
           checkout = await polarClient.checkouts.create({
             products: [polarProductId],
-            customer_name: customerName,
+            ...(customerName ? { customer_name: customerName } : {}),
             ...(customerEmail ? { customer_email: customerEmail } : {}),
             success_url: successUrl,
             return_url: returnUrl,
