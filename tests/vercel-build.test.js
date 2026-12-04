@@ -28,8 +28,10 @@ test('Vercel build copies the storefront without server or database files', (t) 
   const designer = aboutJsonLd['@graph'].find((person) => person.name === 'Firtie Emman Roxas');
   assert.equal(founder.jobTitle, 'Founder and Web Developer');
   assert.equal(designer.jobTitle, 'Icon Designer');
-  assert.match(aboutHtml, /Jacken James Bongao is the founder and web developer behind not<b>Icons<\/b>\./);
-  assert.match(aboutHtml, /Firtie Emman Roxas is the icon designer for not<b>Icons<\/b>\./);
+  assert.match(aboutHtml, /<title>About notIcons \| SVG Icon Collections for Digital Products<\/title>/);
+  assert.match(aboutHtml, /Better interfaces start with <span>thoughtful details\.<\/span>/);
+  assert.match(aboutHtml, /Jacken leads notIcons and builds the storefront experience/);
+  assert.match(aboutHtml, /Firtie designs the icon artwork featured across the notIcons collections/);
   assert.equal((storefrontHtml.match(/class="product-preview-image"/g) || []).length, 8);
   assert.equal(fs.existsSync(path.join(temporaryDirectory, 'pages', 'admin.html')), true);
   assert.equal(fs.existsSync(path.join(temporaryDirectory, 'data', 'catalog.json')), true);
