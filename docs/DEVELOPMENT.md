@@ -66,7 +66,7 @@ The contact form currently validates fields in the browser only. It does not sub
 
 ## Deploy the full app to Vercel
 
-The repository's `vercel.json` builds a whitelisted static site into `public/` and routes `/checkout/success` to the confirmation page. The build does not copy server code, environment files, or SQLite databases into the public output. Vercel runs the API through one catch-all Node.js Function under `api/`; the shared server modules and tests are kept outside that directory.
+The repository's `vercel.json` builds a whitelisted static site into `public/` and routes `/checkout/success` to the confirmation page. The build does not copy server code, environment files, or SQLite databases into the public output. Vercel exposes root, admin, and checkout catch-all Node.js Function routes under `api/`; these delegate to the shared server handler, with server modules and tests kept outside that directory.
 
 Use the repository root as the Vercel Root Directory, Node.js 22.13 or newer, and `npm install` as the install command. The build command is `npm run build`; the output directory is `public` and is set by `vercel.json`.
 
