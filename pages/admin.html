@@ -30,7 +30,10 @@
 
     <div class="admin-workspace">
       <header class="admin-topbar">
-      
+        <div>
+          <h1 id="admin-page-title">Admin sign in</h1>
+          <p id="admin-page-subtitle">Sign in to review orders and store performance.</p>
+        </div>
         <label id="order-search-container" class="admin-search-field" hidden>
           <span class="visually-hidden">Search recent orders</span>
           <input id="order-search" type="search" placeholder="Search orders..." autocomplete="off">
@@ -39,7 +42,8 @@
 
       <main id="main-content" class="admin-content">
         <form id="admin-login-form" class="admin-login form-panel form-grid">
-          <h2>Sign in</h2>
+          <h2>Welcome back</h2>
+          <p class="admin-login-copy">Use your administrator credentials to access the store dashboard.</p>
           <div class="form-field">
             <label for="admin-username">Username</label>
             <input id="admin-username" name="username" type="text" autocomplete="username" required>

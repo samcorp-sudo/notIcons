@@ -1056,20 +1056,27 @@
 }
 
 .admin-login {
-  width: min(100%, 350px);
-  margin: 3rem auto;
-  padding: 2rem;
+  width: min(100%, 430px);
+  margin: clamp(2rem, 8vh, 5rem) auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
   background: #ffffff;
-  border: 1px #e6ebf1;
-  border-radius: 10px;
-  box-shadow: 0 8px 30px rgba(37, 54, 75, 0.05);
+  border: 1px solid #e1e7ef;
+  border-radius: 12px;
+  box-shadow: 0 18px 48px rgba(37, 54, 75, 0.1);
 }
 
 .admin-login h2 {
-  margin-bottom: 0.5rem;
-  font-size: 1.2rem;
+  margin: 0;
+  font-size: 1.35rem;
   text-align: center;
-  font-weight: bold;
+  font-weight: 650;
+}
+
+.admin-login-copy {
+  margin: -0.5rem 0 0.25rem;
+  color: #718096 !important;
+  font-size: 0.88rem;
+  text-align: center;
 }
 
 .admin-login .form-field label {
@@ -1077,10 +1084,20 @@
 }
 
 .admin-login .form-field input {
+  min-height: 48px;
   border-color: #dce3eb;
   border-radius: 6px;
   background: #ffffff;
   color: #243247;
+}
+
+.admin-login .form-field input:focus {
+  outline: 2px solid #a9c5f6;
+  outline-offset: 1px;
+}
+
+.admin-login .btn {
+  width: 100%;
 }
 
 .admin-login .form-status {
@@ -1089,7 +1106,7 @@
 
 .admin-page .btn {
   min-height: 38px;
-  min-width: 25rem;
+  min-width: 0;
   padding: 0.55rem 0.95rem;
   border: 1px solid #3f75ca;
   border-radius: 6px;
