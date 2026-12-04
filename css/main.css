@@ -149,6 +149,42 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
+    .discount-banner {
+      display: flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.7rem;
+      padding: 0.5rem 1rem;
+      background: #192536;
+      color: #f3f6fa;
+      font-size: 0.82rem;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .discount-banner-label {
+      color: #ffe0a3;
+      font-size: 0.7rem;
+      font-weight: 750;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .discount-banner a {
+      border: 0;
+      color: #ffffff;
+      font-weight: 650;
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+      white-space: nowrap;
+    }
+
+    .discount-banner a:hover {
+      color: #ffe0a3;
+    }
+
     .nav {
       display: flex;
       align-items: center;
@@ -860,6 +896,13 @@
     }
 
     @media (max-width: 600px) {
+      .discount-banner {
+        gap: 0.25rem 0.55rem;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.75rem;
+      }
+
+      .discount-banner-label { flex-basis: 100%; }
       .product-grid { grid-template-columns: 1fr; }
       .product-visual { max-height: 280px; }
       .section-header { margin-bottom: 1.5rem; }
