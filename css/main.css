@@ -468,8 +468,14 @@
     .price span {
       font-size: 0.7rem;
       color: #9a9a9a;
+    }
+
+    .price s,
+    .bundle .btn s {
+      margin-right: 0.25rem;
+      color: #777;
+      font-size: 0.78em;
       font-weight: 400;
-      margin-left: 0.2rem;
     }
 
     .add-btn {
@@ -844,6 +850,25 @@
       .bundle-preview { gap: 0.5rem; }
       .product-bottom { align-items: flex-start; gap: 0.5rem; }
       .add-btn { padding-inline: 0.65rem; }
+    }
+
+    @media (max-width: 1024px) {
+      .container { padding-inline: clamp(1rem, 3vw, 1.5rem); }
+      .nav { gap: 1rem; }
+      .nav-links { gap: clamp(0.8rem, 1.8vw, 1.25rem); }
+      .bundle-preview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .product-visual { max-height: 280px; }
+      .section-header { margin-bottom: 1.5rem; }
+      .bundle-preview svg { width: 52px; height: 52px; }
+      .newsletter-form { display: grid; grid-template-columns: 1fr; width: 100%; }
+      .newsletter-form input,
+      .newsletter-form .btn { width: 100%; }
+      .footer-bottom { gap: 0.5rem; text-align: center; align-items: center; }
+      .privacy-notice-actions { width: 100%; }
     }
 
     .theme-toggle {
