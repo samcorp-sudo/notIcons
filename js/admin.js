@@ -2,6 +2,8 @@
 
 // Admin browser logic; all order access and payment status changes are enforced by the API.
 const loginForm = document.querySelector('#admin-login-form');
+const adminPassword = document.querySelector('#admin-password');
+const adminPasswordToggle = document.querySelector('#admin-password-toggle');
 const dashboard = document.querySelector('#admin-dashboard');
 const loginStatus = document.querySelector('#login-status');
 const dashboardStatus = document.querySelector('#dashboard-status');
@@ -21,6 +23,15 @@ const analyticsProducts = document.querySelector('#analytics-products');
 let csrfToken = '';
 let currentOrders = [];
 let emailDeliveryMessage = '';
+
+if (adminPassword && adminPasswordToggle) {
+  adminPasswordToggle.addEventListener('click', () => {
+    const showPassword = adminPassword.type === 'password';
+    adminPassword.type = showPassword ? 'text' : 'password';
+    adminPasswordToggle.setAttribute('aria-pressed', String(showPassword));
+    adminPasswordToggle.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
+  });
+}
 
 async function apiRequest(url, options = {}) {
   const headers = new Headers(options.headers || {});

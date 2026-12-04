@@ -1091,6 +1091,54 @@
   color: #243247;
 }
 
+.admin-password-input {
+  position: relative;
+}
+
+.admin-password-input input {
+  padding-right: 3.25rem;
+}
+
+.admin-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.65rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #718096;
+  cursor: pointer;
+}
+
+.admin-password-toggle:hover {
+  color: #2f5f9f;
+}
+
+.admin-password-toggle:focus-visible {
+  outline: 2px solid #3f75ca;
+  outline-offset: 1px;
+}
+
+.admin-password-toggle svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.admin-password-toggle .password-icon-hide,
+.admin-password-toggle[aria-pressed="true"] .password-icon-show {
+  display: none;
+}
+
+.admin-password-toggle[aria-pressed="true"] .password-icon-hide {
+  display: block;
+}
+
 .admin-login .form-field input:focus {
   outline: 2px solid #a9c5f6;
   outline-offset: 1px;
