@@ -7,7 +7,7 @@ try {
 } catch (error) {
   console.warn('Could not read the theme preference:', error);
 }
-const initialTheme = savedTheme === 'light' ? 'light' : 'dark';
+const initialTheme = savedTheme === 'dark' ? 'dark' : 'light';
 
 function setTheme(theme) {
   document.body.dataset.theme = theme;
