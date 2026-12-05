@@ -148,7 +148,7 @@ header {
   flex-wrap: wrap;
   gap: 0.5rem 0.85rem;
   overflow: hidden;
-  padding: 0.65rem 1rem;
+  padding: 1.05rem 1rem 0.65rem;
   border-bottom: 1px solid rgba(255, 224, 163, 0.28);
   background:
     radial-gradient(ellipse at 20% 0%, rgba(36, 120, 78, 0.35), transparent 60%),
@@ -200,6 +200,74 @@ header {
   color: #2d0e17;
 }
 
+.discount-banner-lights {
+  position: absolute;
+  top: 0.15rem;
+  right: clamp(0.75rem, 2.5vw, 2.5rem);
+  left: clamp(0.75rem, 2.5vw, 2.5rem);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: 16px;
+  pointer-events: none;
+}
+
+.discount-banner-lights::before {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 16' preserveAspectRatio='none'%3E%3Cpath d='M1 2 Q50 20 99 2' fill='none' stroke='%23ffe0a3' stroke-opacity='.65' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  content: "";
+}
+
+.discount-banner-bulb {
+  position: relative;
+  z-index: 1;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 4px currentColor;
+  color: #ffe0a3;
+  animation: festive-bulb-glow 2.4s ease-in-out infinite;
+}
+
+.discount-banner-bulb:nth-child(4n + 2) { color: #ff5964; }
+.discount-banner-bulb:nth-child(4n + 3) { color: #4cd97b; }
+.discount-banner-bulb:nth-child(4n) { color: #ffd166; }
+
+.discount-banner-bulb:nth-child(1) { margin-top: 0; animation-delay: 0s; }
+.discount-banner-bulb:nth-child(2) { margin-top: 1px; animation-delay: 0.13s; }
+.discount-banner-bulb:nth-child(3) { margin-top: 3px; animation-delay: 0.26s; }
+.discount-banner-bulb:nth-child(4) { margin-top: 5px; animation-delay: 0.39s; }
+.discount-banner-bulb:nth-child(5) { margin-top: 6px; animation-delay: 0.52s; }
+.discount-banner-bulb:nth-child(6) { margin-top: 7px; animation-delay: 0.65s; }
+.discount-banner-bulb:nth-child(7) { margin-top: 8px; animation-delay: 0.78s; }
+.discount-banner-bulb:nth-child(8) { margin-top: 8px; animation-delay: 0.91s; }
+.discount-banner-bulb:nth-child(9) { margin-top: 8px; animation-delay: 1.04s; }
+.discount-banner-bulb:nth-child(10) { margin-top: 8px; animation-delay: 1.17s; }
+.discount-banner-bulb:nth-child(11) { margin-top: 7px; animation-delay: 1.3s; }
+.discount-banner-bulb:nth-child(12) { margin-top: 6px; animation-delay: 1.43s; }
+.discount-banner-bulb:nth-child(13) { margin-top: 5px; animation-delay: 1.56s; }
+.discount-banner-bulb:nth-child(14) { margin-top: 3px; animation-delay: 1.69s; }
+.discount-banner-bulb:nth-child(15) { margin-top: 1px; animation-delay: 1.82s; }
+.discount-banner-bulb:nth-child(16) { margin-top: 0; animation-delay: 1.95s; }
+
+@keyframes festive-bulb-glow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(0.85);
+    box-shadow: 0 0 3px currentColor;
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+    box-shadow: 0 0 10px 2px currentColor;
+  }
+}
+
 .nav {
   display: flex;
   align-items: center;
@@ -215,6 +283,10 @@ header {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   border-bottom: none;
+}
+
+.logo span {
+  color: transparent;
 }
 
 .logo-image,
@@ -570,6 +642,8 @@ body[data-theme="light"] .product-tag {
 }
 
 .bundle {
+  position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
@@ -748,6 +822,7 @@ footer {
 
   .discount-banner-copy { text-align: right; }
   .discount-banner a { justify-self: start; }
+  .discount-banner-lights { display: none; }
   .product-grid { grid-template-columns: 1fr; }
   .product-visual { max-height: 280px; }
   .section-header { margin-bottom: 1.5rem; }
@@ -772,4 +847,12 @@ footer {
   .bundle-preview { gap: 0.5rem; }
   .product-bottom { align-items: flex-start; gap: 0.5rem; }
   .add-btn { padding-inline: 0.65rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discount-banner-bulb {
+    animation: none;
+    opacity: 0.85;
+    transform: none;
+  }
 }
